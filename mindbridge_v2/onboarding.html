@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to MindBridge - Let's Get to Know You</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card" style="max-width: 700px;">
+            <div class="auth-header">
+                <h1>Questions Before We Start</h1>
+                <p>Help us personalize your MindBridge experience. Your answers are private and secure.</p>
+            </div>
+
+            <form id="onboardingForm" class="auth-form">
+                <div class="form-group">
+                    <label>Age *</label>
+                    <input type="number" name="age" required min="13" max="100">
+                </div>
+
+                <div class="form-group">
+                    <label>Gender (Optional)</label>
+                    <select name="gender">
+                        <option value="">Prefer not to say</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="non-binary">Non-binary</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Education Level *</label>
+                    <select name="education_level" required>
+                        <option value="">Select...</option>
+                        <option value="high-school">High School</option>
+                        <option value="undergraduate">Undergraduate/College</option>
+                        <option value="graduate">Graduate/Masters</option>
+                        <option value="phd">PhD</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Field of Study *</label>
+                    <input type="text" name="field_of_study" required placeholder="e.g., Computer Science, Medicine">
+                </div>
+
+                <div class="form-group">
+                    <label>Background</label>
+                    <select name="background">
+                        <option value="">Select...</option>
+                        <option value="urban">Urban</option>
+                        <option value="rural">Rural</option>
+                        <option value="suburban">Suburban</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Country</label>
+                    <input type="text" name="country" placeholder="e.g., United States">
+                </div>
+
+                <div class="form-group">
+                    <label>State/Province</label>
+                    <input type="text" name="state" placeholder="e.g., California">
+                </div>
+
+                <div class="form-group">
+                    <label>Living Situation</label>
+                    <select name="living_situation">
+                        <option value="">Select...</option>
+                        <option value="hostel">Hostel/Dorm</option>
+                        <option value="home">At Home with Family</option>
+                        <option value="alone">Living Alone</option>
+                        <option value="shared">Shared Apartment</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Have you received professional mental health care before?</label>
+                    <select name="past_mental_health_care" id="pastCareSelect">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="careTypeGroup" style="display: none;">
+                    <label>What type of care? (Select all that apply)</label>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="care_type" value="therapy">
+                            <span>Therapy/Counseling</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="care_type" value="medication">
+                            <span>Medication</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="care_type" value="support-group">
+                            <span>Support Group</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Complete Setup</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        const token = localStorage.getItem('userToken');
+
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        // Show/hide care type question
+        document.getElementById('pastCareSelect').addEventListener('change', function () {
+            document.getElementById('careTypeGroup').style.display =
+                this.value === 'yes' ? 'block' : 'none';
+        });
+
+        // Handle form submission
+        document.getElementById('onboardingForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const data = {};
+
+            // Get all form data
+            for (let [key, value] of formData.entries()) {
+                if (key === 'care_type') {
+                    if (!data.care_type) data.care_type = [];
+                    data.care_type.push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+
+            // Convert care_type array to string
+            if (data.care_type) {
+                data.care_type = data.care_type.join(', ');
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/onboarding`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert('Welcome to MindBridge! Let\'s get started.');
+                    localStorage.setItem('onboardingCompleted', 'true');
+                    window.location.href = 'dashboard.html';
+                } else {
+                    const error = await response.json();
+                    alert(error.message || 'Error saving responses');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Connection error. Please try again.');
+            }
+        });
+    </script>
+</body>
+
+</html>

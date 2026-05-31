@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MindBridge</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path
+                            d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2zm0 24c-5.514 0-10-4.486-10-10S10.486 6 16 6s10 4.486 10 10-4.486 10-10 10z"
+                            fill="currentColor" />
+                        <path
+                            d="M16 10c-3.309 0-6 2.691-6 6s2.691 6 6 6 6-2.691 6-6-2.691-6-6-6zm0 9c-1.654 0-3-1.346-3-3s1.346-3 3-3 3 1.346 3 3-1.346 3-3 3z"
+                            fill="currentColor" />
+                    </svg>
+                    <span>MindBridge</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="chat">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-width="2" />
+                    </svg>
+                    <span>AI Chat</span>
+                </a>
+                <a href="#" class="nav-item" data-page="diary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path
+                            d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                            stroke-width="2" />
+                    </svg>
+                    <span>My Diary</span>
+                </a>
+                <a href="#" class="nav-item" data-page="mood">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10" stroke-width="2" />
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>Mood Tracker</span>
+                </a>
+                <a href="#" class="nav-item" data-page="stress-relief">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-width="2" />
+                    </svg>
+                    <span>Stress Relief</span>
+                </a>
+                <a href="#" class="nav-item" data-page="profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"
+                            stroke-width="2" />
+                    </svg>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <div>
+                    <h1 id="pageTitle">AI Chat Support</h1>
+                    <p id="pageSubtitle">Connect with your empathetic AI companion</p>
+                </div>
+                <div class="user-info">
+                    <span id="userName">Anonymous User</span>
+                </div>
+            </div>
+
+            <!-- Chat Page -->
+            <div id="chatPage" class="content-page active">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be loaded here -->
+                        <div class="message bot-message">
+                            <div class="message-avatar">AI</div>
+                            <div class="message-content">
+                                <p>Hello! I'm your MindBridge AI companion. How are you feeling today?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <form id="chatForm">
+                            <input type="text" id="chatInput" placeholder="Type your message here..."
+                                autocomplete="off">
+                            <button type="submit" class="send-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="safety-notice">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2" />
+                    </svg>
+                    <span>Your conversations are private and secure. If you're in crisis, please contact professional
+                        help immediately.</span>
+                </div>
+            </div>
+
+            <!-- Diary Page -->
+            <div id="diaryPage" class="content-page">
+                <div class="diary-container">
+                    <div class="diary-header">
+                        <h2>Write Your Thoughts</h2>
+                        <p>Express yourself freely in this private space</p>
+                    </div>
+
+                    <form id="diaryForm" class="diary-form">
+                        <div class="mood-selector">
+                            <label>How are you feeling?</label>
+                            <div class="emoji-buttons">
+                                <div class="emoji-wrapper">
+                                    <button type="button" class="emoji-btn" data-mood="happy">😊</button>
+                                    <span class="emoji-label">Happy</span>
+                                </div>
+                                <div class="emoji-wrapper">
+                                    <button type="button" class="emoji-btn" data-mood="sad">😢</button>
+                                    <span class="emoji-label">Sad</span>
+                                </div>
+                                <div class="emoji-wrapper">
+                                    <button type="button" class="emoji-btn" data-mood="anxious">😰</button>
+                                    <span class="emoji-label">Anxious</span>
+                                </div>
+                                <div class="emoji-wrapper">
+                                    <button type="button" class="emoji-btn" data-mood="angry">😠</button>
+                                    <span class="emoji-label">Angry</span>
+                                </div>
+                                <div class="emoji-wrapper">
+                                    <button type="button" class="emoji-btn" data-mood="calm">😌</button>
+                                    <span class="emoji-label">Calm</span>
+                                </div>
+                                <div class="emoji-wrapper">
+                                    <button type="button" class="emoji-btn" data-mood="tired">😴</button>
+                                    <span class="emoji-label">Tired</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="diaryEntry">Today's Entry</label>
+                            <textarea id="diaryEntry" rows="10"
+                                placeholder="Write about your day, thoughts, feelings..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Save Entry</button>
+                    </form>
+
+                    <div class="diary-entries" id="diaryEntries">
+                        <h3>Recent Entries</h3>
+                        <div class="entries-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mood Tracker Page -->
+            <div id="moodPage" class="content-page">
+                <div class="mood-tracker-container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Entries</h3>
+                            <div class="stat-value" id="totalEntries">-</div>
+                            <p>All Time</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Dominant Mood</h3>
+                            <div class="stat-emoji" id="dominantMoodEmoji">😐</div>
+                            <p id="dominantMoodText">No Data</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Current Streak</h3>
+                            <div class="stat-value" id="currentStreak">0</div>
+                            <p>Days Logged</p>
+                        </div>
+                    </div>
+
+                    <div class="mood-chart-container">
+                        <h3>Mood Trends</h3>
+                        <canvas id="moodChart"></canvas>
+                    </div>
+
+                    <div class="insights-container">
+                        <h3>Insights</h3>
+                        <div class="insight-card">
+                            <p>You've been consistently logging your mood! Keep up the great work tracking your
+                                emotional wellbeing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stress Relief Page -->
+            <div id="stress-reliefPage" class="content-page">
+                <div class="stress-relief-container">
+                    <div class="tool-cards">
+                        <div class="tool-card" id="breathingTool">
+                            <div class="tool-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
+                                    <path d="M12 8v8M8 12h8" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <h3>Breathing Exercise</h3>
+                            <p>Follow guided breathing to reduce stress and anxiety</p>
+                            <button class="btn btn-secondary" onclick="startBreathing()">Start Exercise</button>
+                        </div>
+
+                        <div class="tool-card" id="meditationTool">
+                            <div class="tool-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
+                                    <path d="M12 6v6l4 2" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <h3>Quick Meditation</h3>
+                            <p>A 1-minute visual reset to calm your mind.</p>
+                            <button class="btn btn-secondary" onclick="startMeditation()">Start Session</button>
+                        </div>
+
+                        <div class="tool-card" id="distractionTool">
+                            <div class="tool-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z" stroke-width="2" />
+                                    <circle cx="12" cy="17" r="5" stroke-width="2" />
+                                    <path d="M12 12v5" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <h3>Bubble Pop</h3>
+                            <p>Pop stress away with this satisfying distraction.</p>
+                            <button class="btn btn-secondary" onclick="startDistraction()">Start Popping</button>
+                        </div>
+                    </div>
+
+                    <!-- Breathing Exercise Modal -->
+                    <div id="breathingModal" class="modal">
+                        <div class="modal-content breathing-content">
+                            <h2>Box Breathing</h2>
+                            <div class="breathing-circle-container">
+                                <div class="breathing-circle" id="breathingCircle"></div>
+                                <span id="breathingText">Inhale</span>
+                            </div>
+                            <p class="breathing-instruction">Inhale... Hold... Exhale... Hold...</p>
+                            <button class="btn btn-outline" onclick="closeBreathing()" style="margin-top: 20px;">Stop
+                                Session</button>
+                        </div>
+                    </div>
+
+                    <!-- Meditation Modal -->
+                    <div id="meditationModal" class="modal">
+                        <div class="modal-content meditation-content">
+                            <h2>1-Minute Calm</h2>
+                            <div class="meditation-timer" id="meditationTimer">60</div>
+                            <div class="meditation-visual" id="meditationVisual"></div>
+                            <p id="meditationInstruction">Focus on the pulsing light.</p>
+                            <button class="btn btn-outline" onclick="closeMeditation()" style="margin-top: 20px;">Stop
+                                Session</button>
+                        </div>
+                    </div>
+
+                    <!-- Distraction Modal -->
+                    <div id="distractionModal" class="modal">
+                        <div class="modal-content distraction-content">
+                            <h2>Bubble Pop</h2>
+                            <p>Click the bubbles to pop them!</p>
+                            <div id="bubbleCanvas" class="bubble-canvas"></div>
+                            <button class="btn btn-outline" onclick="closeDistraction()"
+                                style="margin-top: 20px; align-self: center;">Stop Session</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profilePage" class="content-page">
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <h2>Your Profile</h2>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label>Display Name</label>
+                                <input type="text" id="profileName" value="Anonymous User">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profileEmail" value="user@example.com">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+
+                    <div class="emergency-resources">
+                        <h3>Emergency Resources</h3>
+                        <div class="resource-card">
+                            <strong>National Suicide Prevention Lifeline</strong>
+                            <p>1-800-273-8255 (Available 24/7)</p>
+                        </div>
+                        <div class="resource-card">
+                            <strong>Crisis Text Line</strong>
+                            <p>Text HOME to 741741</p>
+                        </div>
+                        <div class="resource-card">
+                            <strong>Student Mental Health Services</strong>
+                            <p>Contact your campus counseling center</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+
+</html>
